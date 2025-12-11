@@ -21,10 +21,14 @@ services:
       restart: always
       ports:
         - "8080:8080"
+      volumes:
+        - ./data-source:/data-source
       env_file:
-        - ./backend/.env
+        - .env  # Use same env file as backend for consistency
       environment:
         RUN_MODE: mcp
+        MCP_PORT: 8080
+        MCP_HOST: 0.0.0.0
       depends_on:
         - qdrant
 
